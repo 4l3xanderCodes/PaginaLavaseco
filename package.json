@@ -1,0 +1,19 @@
+{
+  "name": "pagina-lavaseco",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de contacto para lavasecolavamatic",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16",
+    "resend": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/nodemailer": "^6.4.17",
+    "@vercel/node": "^3.2.26",
+    "typescript": "^5.7.2"
+  }
+}
