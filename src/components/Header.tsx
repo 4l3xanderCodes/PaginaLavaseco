@@ -59,7 +59,7 @@ export function Header({ currentView, onNavigate }: HeaderProps) {
               alt="Lava Matic — Servicio de Lavandería"
               fallbackIcon="local_laundry_service"
               fallbackLabel="Lava Matic"
-              className="h-14 sm:h-16 w-auto max-w-[11rem] sm:max-w-[13rem] rounded-md object-contain object-left shadow-sm bg-[#1a1a1a]"
+              className="h-12 sm:h-14 w-auto max-w-[12.5rem] sm:max-w-[15rem] rounded-md object-contain object-left shadow-sm"
             />
           </button>
         </div>
