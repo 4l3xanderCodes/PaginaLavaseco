@@ -165,12 +165,9 @@ export function StoreMap() {
         scrollWheelZoom
         className="w-full h-full z-0"
         style={{ width: '100%', height: '100%', minHeight: '280px' }}
-        attributionControl
+        attributionControl={false}
       >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
+        <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
         <Marker
           position={[STORE_LOCATION.lat, STORE_LOCATION.lng]}
           icon={markerIcon}

@@ -96,6 +96,7 @@ export function InicioView() {
             </p>
           </div>
 
+          <div className="flex flex-col gap-2">
           <div className="rounded-2xl bg-surface border border-outline-variant shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* Mapa interactivo con límite de desplazamiento */}
             <div className="lg:col-span-7 h-72 sm:h-80 lg:h-full lg:min-h-[380px] overflow-hidden bg-surface-alt border-b lg:border-b-0 lg:border-r border-outline-variant">
@@ -173,6 +174,18 @@ export function InicioView() {
                 <span>Abrir en Google Maps</span>
               </a>
             </div>
+          </div>
+          <p className="text-center font-label text-[11px] text-on-surface-variant/70">
+            Mapa ©{' '}
+            <a
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-on-surface-variant"
+            >
+              OpenStreetMap
+            </a>
+          </p>
           </div>
         </div>
       </section>
