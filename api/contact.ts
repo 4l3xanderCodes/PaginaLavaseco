@@ -99,32 +99,62 @@ function getClientIp(req: VercelRequest): string {
   return req.socket?.remoteAddress || 'unknown';
 }
 
-function isOriginAllowed(req: VercelRequest): boolean {
-  const allowedOrigin = process.env.ALLOWED_ORIGIN?.trim();
-  if (!allowedOrigin) {
-    // Sin ALLOWED_ORIGIN configurado, bloquear en producción
-    return !isProduction();
-  }
+function normalizeOrigin(value: string): string {
+  return value.trim().replace(/\/$/, '');
+}
 
-  const allowed = allowedOrigin.replace(/\/$/, '');
-  const originHeader = req.headers.origin;
-  const refererHeader = req.headers.referer;
+/** Orígenes permitidos: ALLOWED_ORIGIN (coma-separados) + URL del deploy de Vercel */
+function getAllowedOrigins(): string[] {
+  const configured = (process.env.ALLOWED_ORIGIN || '')
+    .split(',')
+    .map((o) => normalizeOrigin(o))
+    .filter(Boolean);
 
-  if (typeof originHeader === 'string' && originHeader.length > 0) {
-    return originHeader.replace(/\/$/, '') === allowed;
-  }
-
-  if (typeof refererHeader === 'string' && refererHeader.length > 0) {
-    try {
-      const refererOrigin = new URL(refererHeader).origin;
-      return refererOrigin === allowed;
-    } catch {
-      return false;
+  const vercelHost = process.env.VERCEL_URL?.trim();
+  if (vercelHost) {
+    const vercelOrigin = normalizeOrigin(
+      vercelHost.startsWith('http') ? vercelHost : `https://${vercelHost}`
+    );
+    if (!configured.includes(vercelOrigin)) {
+      configured.push(vercelOrigin);
     }
   }
 
-  // Sin Origin ni Referer: rechazar (navegadores modernos siempre envían Origin en POST cross/same-site fetch)
-  return false;
+  return configured;
+}
+
+function resolveRequestOrigin(req: VercelRequest): string | null {
+  const originHeader = req.headers.origin;
+  if (typeof originHeader === 'string' && originHeader.length > 0) {
+    return normalizeOrigin(originHeader);
+  }
+
+  const refererHeader = req.headers.referer;
+  if (typeof refererHeader === 'string' && refererHeader.length > 0) {
+    try {
+      return new URL(refererHeader).origin;
+    } catch {
+      return null;
+    }
+  }
+
+  return null;
+}
+
+function isOriginAllowed(req: VercelRequest): boolean {
+  const allowed = getAllowedOrigins();
+  if (allowed.length === 0) {
+    // Sin ALLOWED_ORIGIN ni VERCEL_URL: bloquear en producción
+    return !isProduction();
+  }
+
+  const requestOrigin = resolveRequestOrigin(req);
+  if (!requestOrigin) {
+    // Sin Origin ni Referer: rechazar
+    return false;
+  }
+
+  return allowed.includes(requestOrigin);
 }
 
 function checkRateLimit(ip: string): boolean {
@@ -337,15 +367,13 @@ export default async function handler(
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
 
-  const allowedOrigin = process.env.ALLOWED_ORIGIN?.trim();
-  if (allowedOrigin) {
-    res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+  const requestOrigin = resolveRequestOrigin(req);
+  const allowedOrigins = getAllowedOrigins();
+  if (requestOrigin && allowedOrigins.includes(requestOrigin)) {
+    res.setHeader('Access-Control-Allow-Origin', requestOrigin);
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    res.setHeader(
-      'Access-Control-Allow-Headers',
-      'Content-Type, Accept'
-    );
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
   }
 
   if (req.method === 'OPTIONS') {
