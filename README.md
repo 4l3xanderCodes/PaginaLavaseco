@@ -35,6 +35,7 @@ Copia `.env.example` y configúralas también en Vercel:
 - `ALLOWED_ORIGIN` — dominio del sitio (ej. `https://www.lavasecolavamatic.cl`)
 - `DESTINATION_EMAIL` — `lavasecolavamatic@gmail.com`
 - `RESEND_API_KEY` / `RESEND_FROM_EMAIL` — o bien `SMTP_*`
+- `VITE_GOOGLE_MAPS_API_KEY` — mapa interactivo en Inicio (si falta, usa fallback con enlace a Google Maps)
 
 ## Build
 

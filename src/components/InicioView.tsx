@@ -1,5 +1,6 @@
 import { CONTACT_INFO, IMAGES, SERVICES } from '../data/lavamaticData';
 import { ResilientImage } from './ResilientImage';
+import { StoreMap } from './StoreMap';
 
 export function InicioView() {
   return (
@@ -109,23 +110,10 @@ export function InicioView() {
           </div>
 
           <div className="rounded-2xl bg-surface border border-outline-variant shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* Imagen de Maps */}
-            <a
-              href={CONTACT_INFO.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Ver ubicación de Lavaseco Lavamatic en Google Maps"
-              className="lg:col-span-7 block overflow-hidden bg-surface-alt border-b lg:border-b-0 lg:border-r border-outline-variant"
-            >
-              <ResilientImage
-                src={IMAGES.map}
-                alt="Mapa de ubicación de Lavaseco Lavamatic en San Martín 91, Santiago Centro"
-                fallbackIcon="map"
-                fallbackLabel="San Martín 91, Santiago Centro — Ver en Google Maps"
-                className="w-full h-72 sm:h-80 lg:h-full object-cover object-center"
-                fallbackClassName="w-full h-72 sm:h-80 lg:h-full"
-              />
-            </a>
+            {/* Mapa interactivo con límite de desplazamiento */}
+            <div className="lg:col-span-7 h-72 sm:h-80 lg:h-full lg:min-h-[380px] overflow-hidden bg-surface-alt border-b lg:border-b-0 lg:border-r border-outline-variant">
+              <StoreMap />
+            </div>
 
             {/* Leyenda: Nombre, horario y ubicación */}
             <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
