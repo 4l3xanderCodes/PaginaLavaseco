@@ -13,15 +13,6 @@ import { IMAGES, ViewKey } from './data/lavamaticData';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<ViewKey>('inicio');
-  const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
-
-  useEffect(() => {
-    const handleQuotaExceeded = () => setGmpQuotaExceeded(true);
-    window.addEventListener('gmp-quota-exceeded', handleQuotaExceeded);
-    return () => {
-      window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
-    };
-  }, []);
 
   useEffect(() => {
     document.title =
@@ -43,7 +34,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen">
-      {/* Fondo fijo adaptado al tamaño de la pantalla con transparencia sutil */}
       <div
         className="fixed inset-0 -z-10 pointer-events-none overflow-hidden bg-surface"
         aria-hidden="true"
@@ -56,31 +46,12 @@ export default function App() {
         />
       </div>
 
-      {/* Barra superior fija: logo a la izquierda y menú a la derecha */}
       <Header currentView={currentView} onNavigate={handleNavigate} />
 
-      {/* Contenedor principal con padding superior e inferior seguro para header y footer fijos */}
       <main className="min-h-screen pt-20 sm:pt-24 pb-48 md:pb-24">
-        {gmpQuotaExceeded && (
-          <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
-            <span>
-              Google Maps Platform quota reached. If you are the app owner, visit{' '}
-              <a
-                href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline font-semibold text-amber-950 hover:text-amber-800"
-              >
-                maps developer site
-              </a>{' '}
-              for instructions to update your account.
-            </span>
-          </div>
-        )}
         {currentView === 'inicio' ? <InicioView /> : <ContactanosView />}
       </main>
 
-      {/* Barra inferior fija: compacta y legible */}
       <Footer />
     </div>
   );

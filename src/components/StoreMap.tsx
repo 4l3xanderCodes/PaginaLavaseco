@@ -1,49 +1,53 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AdvancedMarker,
-  APILoadingStatus,
-  APIProvider,
-  InfoWindow,
-  Map as GoogleMap,
-  Pin,
-  useAdvancedMarkerRef,
-  useApiLoadingStatus,
+  MapContainer,
+  Marker,
+  Popup,
+  TileLayer,
   useMap,
-  useMapsLibrary,
-} from '@vis.gl/react-google-maps';
-import { CONTACT_INFO, IMAGES } from '../data/lavamaticData';
-import { ResilientImage } from './ResilientImage';
+  useMapEvents,
+} from 'react-leaflet';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import { CONTACT_INFO } from '../data/lavamaticData';
 
 const DEFAULT_ZOOM = 16;
 const MIN_ZOOM = 14;
 const MAX_ZOOM = 19;
 
-// Rango permitido alrededor del local (~500 m); si el usuario se pasa, el mapa vuelve a centrar
+/** San Martín 91, Santiago Centro (aprox.) */
+const STORE_LOCATION = {
+  lat: -33.44472,
+  lng: -70.65845,
+  name: CONTACT_INFO.brandName,
+  address: CONTACT_INFO.addressFull,
+} as const;
+
+/** Si el usuario se aleja demasiado, recentramos (~500 m) */
 const INNER_MAX_LAT_OFFSET = 0.0045;
 const INNER_MAX_LNG_OFFSET = 0.0055;
 
-// Límite exterior suave para mantener el mapa dentro de Santiago Centro
 const OUTER_MAX_LAT_OFFSET = 0.012;
 const OUTER_MAX_LNG_OFFSET = 0.014;
 
-const PLACE_SEARCH_KEY = 'lavaseco-lavamatic-san-martin-91';
-
-interface StoreLocation {
-  lat: number;
-  lng: number;
-  name: string;
-  address: string;
-}
-
-interface MapBoundaryControllerProps {
-  storeLocation: StoreLocation;
-  onRecenterNotice: () => void;
-}
+const markerIcon = L.divIcon({
+  className: 'lavamatic-marker',
+  html: `<span class="material-symbols-outlined" style="
+    display:flex;align-items:center;justify-content:center;
+    width:40px;height:40px;border-radius:9999px;
+    background:#0284C7;color:#fff;font-size:22px;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);border:2px solid #0369A1;
+  ">local_laundry_service</span>`,
+  iconSize: [40, 40],
+  iconAnchor: [20, 40],
+  popupAnchor: [0, -36],
+});
 
 function MapBoundaryController({
-  storeLocation,
   onRecenterNotice,
-}: MapBoundaryControllerProps) {
+}: {
+  onRecenterNotice: () => void;
+}) {
   const map = useMap();
   const isRecenteringRef = useRef(false);
   const recenterTimerRef = useRef<number | null>(null);
@@ -52,11 +56,10 @@ function MapBoundaryController({
 
   const recenterToStore = useCallback(
     (showNotice: boolean) => {
-      if (!map) return;
       isRecenteringRef.current = true;
-      map.panTo({ lat: storeLocation.lat, lng: storeLocation.lng });
+      map.panTo([STORE_LOCATION.lat, STORE_LOCATION.lng]);
       const currentZoom = map.getZoom();
-      if (typeof currentZoom === 'number' && currentZoom < DEFAULT_ZOOM - 1) {
+      if (currentZoom < DEFAULT_ZOOM - 1) {
         map.setZoom(DEFAULT_ZOOM);
       }
       if (showNotice) {
@@ -69,39 +72,31 @@ function MapBoundaryController({
         isRecenteringRef.current = false;
       }, 450);
     },
-    [map, storeLocation.lat, storeLocation.lng]
+    [map]
   );
 
-  useEffect(() => {
-    if (!map) return;
-
-    const checkBoundsAndRecenter = () => {
+  useMapEvents({
+    dragend() {
       if (isRecenteringRef.current) return;
       const center = map.getCenter();
-      if (!center) return;
-
-      const dLat = Math.abs(center.lat() - storeLocation.lat);
-      const dLng = Math.abs(center.lng() - storeLocation.lng);
-
+      const dLat = Math.abs(center.lat - STORE_LOCATION.lat);
+      const dLng = Math.abs(center.lng - STORE_LOCATION.lng);
       if (dLat > INNER_MAX_LAT_OFFSET || dLng > INNER_MAX_LNG_OFFSET) {
         recenterToStore(true);
       }
-    };
+    },
+  });
 
-    const idleListener = map.addListener('idle', checkBoundsAndRecenter);
-    const dragEndListener = map.addListener('dragend', checkBoundsAndRecenter);
-
+  useEffect(() => {
     return () => {
-      idleListener.remove();
-      dragEndListener.remove();
       if (recenterTimerRef.current !== null) {
         window.clearTimeout(recenterTimerRef.current);
       }
     };
-  }, [map, storeLocation.lat, storeLocation.lng, recenterToStore]);
+  }, []);
 
   return (
-    <div className="absolute bottom-3 left-3 z-10">
+    <div className="absolute bottom-3 left-3 z-[1000]">
       <button
         type="button"
         onClick={() => recenterToStore(false)}
@@ -119,183 +114,21 @@ function MapBoundaryController({
   );
 }
 
-function StoreMarkerWithInfoWindow({
-  storeLocation,
-}: {
-  storeLocation: StoreLocation;
-}) {
-  const [markerRef, marker] = useAdvancedMarkerRef();
-  const [infoOpen, setInfoOpen] = useState(false);
-
-  return (
-    <>
-      <AdvancedMarker
-        ref={markerRef}
-        position={{ lat: storeLocation.lat, lng: storeLocation.lng }}
-        title={storeLocation.name}
-        onClick={() => setInfoOpen((prev) => !prev)}
-      >
-        <Pin
-          background="#0284C7"
-          borderColor="#0369A1"
-          glyphColor="#FFFFFF"
-          scale={1.15}
-        />
-      </AdvancedMarker>
-
-      {infoOpen && marker && (
-        <InfoWindow
-          anchor={marker}
-          maxWidth={260}
-          onCloseClick={() => setInfoOpen(false)}
-        >
-          <div className="p-1 flex flex-col gap-1.5 text-on-surface">
-            <strong className="font-headline text-label-lg text-on-surface">
-              {storeLocation.name}
-            </strong>
-            <p className="font-body text-label-md text-on-surface-variant m-0">
-              {storeLocation.address}
-            </p>
-            <a
-              href={CONTACT_INFO.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-label text-label-md text-primary hover:text-primary-hover underline"
-            >
-              Abrir en Google Maps
-            </a>
-          </div>
-        </InfoWindow>
-      )}
-    </>
-  );
-}
-
-function StoreMapFallback({ message }: { message?: string }) {
-  return (
-    <a
-      href={CONTACT_INFO.mapsUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Ver ubicación de Lavaseco Lavamatic en Google Maps"
-      className="relative block w-full h-full overflow-hidden bg-surface-alt"
-    >
-      <ResilientImage
-        src={IMAGES.map}
-        alt="Mapa de ubicación de Lavaseco Lavamatic en San Martín 91, Santiago Centro"
-        fallbackIcon="map"
-        fallbackLabel="San Martín 91, Santiago Centro — Ver en Google Maps"
-        className="w-full h-full object-cover object-center"
-        fallbackClassName="w-full h-full"
-      />
-      {message && (
-        <div className="absolute bottom-3 left-3 right-3 rounded bg-surface/95 border border-outline-variant px-3 py-2 font-label text-label-sm text-on-surface shadow-sm">
-          {message}
-        </div>
-      )}
-    </a>
-  );
-}
-
-function StoreMapContent() {
-  const apiStatus = useApiLoadingStatus();
-  const placesLib = useMapsLibrary('places');
-  const [storeLocation, setStoreLocation] = useState<StoreLocation | null>(
-    null
-  );
-  const [resolveError, setResolveError] = useState<string | null>(null);
+export function StoreMap() {
   const [showRecenterNotice, setShowRecenterNotice] = useState(false);
-
-  const inFlightRef = useRef<{
-    key: string;
-    promise: Promise<StoreLocation | null>;
-  } | null>(null);
-  const lastFetchedKeyRef = useRef<string | null>(null);
   const noticeTimerRef = useRef<number | null>(null);
 
-  const placesReady = Boolean(placesLib);
-
-  useEffect(() => {
-    if (!placesReady || !placesLib) return;
-    if (lastFetchedKeyRef.current === PLACE_SEARCH_KEY) return;
-
-    let cancelled = false;
-
-    const runSearch = async (): Promise<StoreLocation | null> => {
-      const queries = [
-        'Lavaseco Lavamatic, San Martín 91, Santiago Centro, Chile',
-        'San Martín 91, Santiago Centro, Chile',
-      ];
-
-      for (const query of queries) {
-        const { places } = await placesLib.Place.searchByText({
-          textQuery: query,
-          fields: ['displayName', 'location', 'formattedAddress'],
-          language: 'es',
-          region: 'cl',
-          maxResultCount: 1,
-        });
-
-        const match = places?.[0];
-        if (match?.location) {
-          return {
-            lat: match.location.lat(),
-            lng: match.location.lng(),
-            name: CONTACT_INFO.brandName,
-            address: match.formattedAddress || CONTACT_INFO.addressFull,
-          };
-        }
-      }
-
-      return null;
-    };
-
-    const activePromise =
-      inFlightRef.current?.key === PLACE_SEARCH_KEY
-        ? inFlightRef.current.promise
-        : (() => {
-            const p = runSearch();
-            inFlightRef.current = { key: PLACE_SEARCH_KEY, promise: p };
-            return p;
-          })();
-
-    activePromise
-      .then((resolved) => {
-        if (cancelled) return;
-        lastFetchedKeyRef.current = PLACE_SEARCH_KEY;
-        if (resolved) {
-          setStoreLocation(resolved);
-          setResolveError(null);
-        } else {
-          setResolveError('No se pudo ubicar la dirección en el mapa.');
-        }
-      })
-      .catch((err: unknown) => {
-        if (cancelled) return;
-        lastFetchedKeyRef.current = PLACE_SEARCH_KEY;
-        const msg = err instanceof Error ? err.message : String(err);
-        if (
-          msg.includes('429') ||
-          msg.includes('RESOURCE_EXHAUSTED') ||
-          msg.includes('OVER_QUERY_LIMIT') ||
-          msg.toLowerCase().includes('quota')
-        ) {
-          window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
-        }
-        setResolveError('Mapa interactivo no disponible temporalmente.');
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [placesReady, placesLib]);
-
-  useEffect(() => {
-    return () => {
-      if (noticeTimerRef.current !== null) {
-        window.clearTimeout(noticeTimerRef.current);
-      }
-    };
+  const maxBounds = useMemo(() => {
+    return L.latLngBounds(
+      [
+        STORE_LOCATION.lat - OUTER_MAX_LAT_OFFSET,
+        STORE_LOCATION.lng - OUTER_MAX_LNG_OFFSET,
+      ],
+      [
+        STORE_LOCATION.lat + OUTER_MAX_LAT_OFFSET,
+        STORE_LOCATION.lng + OUTER_MAX_LNG_OFFSET,
+      ]
+    );
   }, []);
 
   const handleRecenterNotice = useCallback(() => {
@@ -308,94 +141,77 @@ function StoreMapContent() {
     }, 2400);
   }, []);
 
-  const outerRestriction = useMemo(() => {
-    if (!storeLocation) return undefined;
-    return {
-      latLngBounds: {
-        north: storeLocation.lat + OUTER_MAX_LAT_OFFSET,
-        south: storeLocation.lat - OUTER_MAX_LAT_OFFSET,
-        east: storeLocation.lng + OUTER_MAX_LNG_OFFSET,
-        west: storeLocation.lng - OUTER_MAX_LNG_OFFSET,
-      },
-      strictBounds: false,
+  useEffect(() => {
+    return () => {
+      if (noticeTimerRef.current !== null) {
+        window.clearTimeout(noticeTimerRef.current);
+      }
     };
-  }, [storeLocation]);
+  }, []);
 
-  if (
-    apiStatus === APILoadingStatus.FAILED ||
-    apiStatus === APILoadingStatus.AUTH_FAILURE ||
-    resolveError
-  ) {
-    return <StoreMapFallback message={resolveError ?? undefined} />;
-  }
-
-  if (!storeLocation) {
-    return (
-      <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-surface-alt text-on-surface-variant p-6">
-        <span
-          className="material-symbols-outlined text-headline-md text-primary animate-pulse"
-          aria-hidden="true"
-        >
-          map
-        </span>
-        <span className="font-label text-label-md">
-          Cargando mapa interactivo...
-        </span>
-      </div>
-    );
-  }
+  const osmDirectionsUrl = `https://www.openstreetmap.org/?mlat=${STORE_LOCATION.lat}&mlon=${STORE_LOCATION.lng}#map=${DEFAULT_ZOOM}/${STORE_LOCATION.lat}/${STORE_LOCATION.lng}`;
 
   return (
-    <div className="relative w-full h-full">
-      <GoogleMap
-        mapId="DEMO_MAP_ID"
-        defaultCenter={{ lat: storeLocation.lat, lng: storeLocation.lng }}
-        defaultZoom={DEFAULT_ZOOM}
+    <div className="relative w-full h-full min-h-[inherit]">
+      <MapContainer
+        center={[STORE_LOCATION.lat, STORE_LOCATION.lng]}
+        zoom={DEFAULT_ZOOM}
         minZoom={MIN_ZOOM}
         maxZoom={MAX_ZOOM}
-        restriction={outerRestriction}
-        gestureHandling="greedy"
-        mapTypeControl={false}
-        streetViewControl={false}
-        fullscreenControl={true}
-        internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
-        style={{ width: '100%', height: '100%' }}
+        maxBounds={maxBounds}
+        maxBoundsViscosity={0.85}
+        scrollWheelZoom
+        className="w-full h-full z-0"
+        style={{ width: '100%', height: '100%', minHeight: '280px' }}
+        attributionControl
       >
-        <StoreMarkerWithInfoWindow storeLocation={storeLocation} />
-        <MapBoundaryController
-          storeLocation={storeLocation}
-          onRecenterNotice={handleRecenterNotice}
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-      </GoogleMap>
+        <Marker
+          position={[STORE_LOCATION.lat, STORE_LOCATION.lng]}
+          icon={markerIcon}
+        >
+          <Popup>
+            <div className="flex flex-col gap-1.5 text-on-surface min-w-[160px]">
+              <strong className="font-headline text-label-lg">
+                {STORE_LOCATION.name}
+              </strong>
+              <p className="font-body text-label-md text-on-surface-variant m-0">
+                {STORE_LOCATION.address}
+              </p>
+              <a
+                href={CONTACT_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-label text-label-md text-primary hover:text-primary-hover underline"
+              >
+                Abrir en Google Maps
+              </a>
+              <a
+                href={osmDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-label text-label-md text-primary hover:text-primary-hover underline"
+              >
+                Ver en OpenStreetMap
+              </a>
+            </div>
+          </Popup>
+        </Marker>
+        <MapBoundaryController onRecenterNotice={handleRecenterNotice} />
+      </MapContainer>
 
       {showRecenterNotice && (
         <div
           role="status"
           aria-live="polite"
-          className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-10 rounded bg-surface/95 border border-outline-variant px-3.5 py-1.5 shadow-md font-label text-label-sm text-on-surface whitespace-nowrap"
+          className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-[1000] rounded bg-surface/95 border border-outline-variant px-3.5 py-1.5 shadow-md font-label text-label-sm text-on-surface whitespace-nowrap"
         >
           Límite del mapa alcanzado — volviendo al local
         </div>
       )}
     </div>
-  );
-}
-
-export function StoreMap() {
-  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
-
-  if (!apiKey || apiKey === 'MY_GOOGLE_MAPS_API_KEY') {
-    return <StoreMapFallback />;
-  }
-
-  return (
-    <APIProvider
-      apiKey={apiKey}
-      language="es"
-      region="CL"
-      libraries={['places', 'marker']}
-    >
-      <StoreMapContent />
-    </APIProvider>
   );
 }
