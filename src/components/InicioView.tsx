@@ -23,19 +23,6 @@ export function InicioView() {
                 Nuestro compromiso es ofrecer un servicio de calidad que simplifique tu rutina, respaldado por la confianza de nuestros clientes particulares y convenios institucionales.
               </p>
             </div>
-
-            {/* Horario referencial */}
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 self-center rounded-full bg-primary-container px-5 py-2.5 border border-outline-variant">
-              <span
-                className="material-symbols-outlined text-title-md text-primary"
-                aria-hidden="true"
-              >
-                schedule
-              </span>
-              <span className="font-label text-label-md text-on-primary-container">
-                {CONTACT_INFO.hoursBanner}
-              </span>
-            </div>
           </div>
 
           {/* Fotografía del local debajo de Quiénes somos */}
@@ -46,7 +33,7 @@ export function InicioView() {
                 alt="Fachada e interior del local Lavaseco Lavamatic en San Martín 91, Santiago Centro"
                 fallbackIcon="storefront"
                 fallbackLabel="Lavaseco Lavamatic — San Martín 91, Santiago Centro"
-                className="w-full h-auto block"
+                className="w-full h-auto max-h-[28rem] object-cover object-center block"
                 fallbackClassName="w-full min-h-64"
               />
             </figure>
