@@ -7,12 +7,12 @@ export interface ServiceItem {
   description: string;
 }
 
-/** Assets locales en /public/images (las URLs de AI Studio caducaban en móvil). */
+/** Assets locales en /public/images (logo y foto oficiales del local). */
 export const IMAGES = {
-  background: '/images/background.jpg',
-  logo: '/images/logo.svg',
-  storefront: '/images/storefront.jpg',
-  map: '/images/storefront.jpg',
+  background: '/images/background.png',
+  logo: '/images/logo.png',
+  storefront: '/images/storefront.png',
+  map: '/images/storefront.png',
 } as const;
 
 export const CONTACT_INFO = {
