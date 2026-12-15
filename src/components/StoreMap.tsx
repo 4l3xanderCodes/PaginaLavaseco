@@ -15,10 +15,10 @@ const DEFAULT_ZOOM = 16;
 const MIN_ZOOM = 14;
 const MAX_ZOOM = 19;
 
-/** San Martín 91, Santiago Centro (aprox.) */
+/** San Martín 91, Santiago Centro (Nominatim / OSM) */
 const STORE_LOCATION = {
-  lat: -33.44472,
-  lng: -70.65845,
+  lat: -33.4429332,
+  lng: -70.6575675,
   name: CONTACT_INFO.brandName,
   address: CONTACT_INFO.addressFull,
 } as const;
@@ -37,10 +37,12 @@ const markerIcon = L.divIcon({
     width:40px;height:40px;border-radius:9999px;
     background:#0284C7;color:#fff;font-size:22px;
     box-shadow:0 2px 8px rgba(0,0,0,.25);border:2px solid #0369A1;
+    line-height:1;
   ">local_laundry_service</span>`,
   iconSize: [40, 40],
-  iconAnchor: [20, 40],
-  popupAnchor: [0, -36],
+  // Ancla al centro del círculo (no a un tip de pin)
+  iconAnchor: [20, 20],
+  popupAnchor: [0, -22],
 });
 
 function MapBoundaryController({

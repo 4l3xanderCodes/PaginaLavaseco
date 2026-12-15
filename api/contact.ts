@@ -103,20 +103,32 @@ function normalizeOrigin(value: string): string {
   return value.trim().replace(/\/$/, '');
 }
 
-/** Orígenes permitidos: ALLOWED_ORIGIN (coma-separados) + URL del deploy de Vercel */
+function hostToOrigin(host: string): string {
+  const cleaned = host.trim().replace(/\/$/, '');
+  if (cleaned.startsWith('http://') || cleaned.startsWith('https://')) {
+    return normalizeOrigin(cleaned);
+  }
+  return normalizeOrigin(`https://${cleaned}`);
+}
+
+/** Orígenes permitidos: ALLOWED_ORIGIN + dominios Vercel del deploy */
 function getAllowedOrigins(): string[] {
   const configured = (process.env.ALLOWED_ORIGIN || '')
     .split(',')
     .map((o) => normalizeOrigin(o))
     .filter(Boolean);
 
-  const vercelHost = process.env.VERCEL_URL?.trim();
-  if (vercelHost) {
-    const vercelOrigin = normalizeOrigin(
-      vercelHost.startsWith('http') ? vercelHost : `https://${vercelHost}`
-    );
-    if (!configured.includes(vercelOrigin)) {
-      configured.push(vercelOrigin);
+  const vercelHosts = [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ];
+
+  for (const host of vercelHosts) {
+    if (!host?.trim()) continue;
+    const origin = hostToOrigin(host);
+    if (!configured.includes(origin)) {
+      configured.push(origin);
     }
   }
 
@@ -141,16 +153,32 @@ function resolveRequestOrigin(req: VercelRequest): string | null {
   return null;
 }
 
+/** True si Origin/Referer coincide con el Host de la request (mismo sitio). */
+function isSameOriginRequest(req: VercelRequest): boolean {
+  const requestOrigin = resolveRequestOrigin(req);
+  if (!requestOrigin) return false;
+
+  const rawHost = req.headers['x-forwarded-host'] || req.headers.host;
+  if (!rawHost) return false;
+  const host = Array.isArray(rawHost) ? rawHost[0] : rawHost;
+  if (!host) return false;
+
+  return requestOrigin === hostToOrigin(host.split(',')[0] || host);
+}
+
 function isOriginAllowed(req: VercelRequest): boolean {
+  // Mismo host que sirve la página y la API (caso típico en Vercel)
+  if (isSameOriginRequest(req)) {
+    return true;
+  }
+
   const allowed = getAllowedOrigins();
   if (allowed.length === 0) {
-    // Sin ALLOWED_ORIGIN ni VERCEL_URL: bloquear en producción
     return !isProduction();
   }
 
   const requestOrigin = resolveRequestOrigin(req);
   if (!requestOrigin) {
-    // Sin Origin ni Referer: rechazar
     return false;
   }
 
@@ -369,7 +397,10 @@ export default async function handler(
 
   const requestOrigin = resolveRequestOrigin(req);
   const allowedOrigins = getAllowedOrigins();
-  if (requestOrigin && allowedOrigins.includes(requestOrigin)) {
+  if (
+    requestOrigin &&
+    (isSameOriginRequest(req) || allowedOrigins.includes(requestOrigin))
+  ) {
     res.setHeader('Access-Control-Allow-Origin', requestOrigin);
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
