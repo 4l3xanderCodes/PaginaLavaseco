@@ -33,7 +33,7 @@ export function InicioView() {
                 alt="Fachada e interior del local Lavaseco Lavamatic en San Martín 91, Santiago Centro"
                 fallbackIcon="storefront"
                 fallbackLabel="Lavaseco Lavamatic — San Martín 91, Santiago Centro"
-                className="w-full h-auto max-h-[28rem] object-cover object-center block"
+                className="w-full h-auto block object-contain object-top"
                 fallbackClassName="w-full min-h-64"
               />
             </figure>
