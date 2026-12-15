@@ -114,3 +114,15 @@
   direction: ltr;
   vertical-align: middle;
 }
+
+/* Leaflet: quitar fondo/borde por defecto del divIcon */
+.lavamatic-marker.leaflet-div-icon {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-container {
+  font: inherit;
+  width: 100%;
+  height: 100%;
+}

@@ -99,32 +99,90 @@ function getClientIp(req: VercelRequest): string {
   return req.socket?.remoteAddress || 'unknown';
 }
 
-function isOriginAllowed(req: VercelRequest): boolean {
-  const allowedOrigin = process.env.ALLOWED_ORIGIN?.trim();
-  if (!allowedOrigin) {
-    // Sin ALLOWED_ORIGIN configurado, bloquear en producción
-    return !isProduction();
+function normalizeOrigin(value: string): string {
+  return value.trim().replace(/\/$/, '');
+}
+
+function hostToOrigin(host: string): string {
+  const cleaned = host.trim().replace(/\/$/, '');
+  if (cleaned.startsWith('http://') || cleaned.startsWith('https://')) {
+    return normalizeOrigin(cleaned);
   }
+  return normalizeOrigin(`https://${cleaned}`);
+}
 
-  const allowed = allowedOrigin.replace(/\/$/, '');
-  const originHeader = req.headers.origin;
-  const refererHeader = req.headers.referer;
+/** Orígenes permitidos: ALLOWED_ORIGIN + dominios Vercel del deploy */
+function getAllowedOrigins(): string[] {
+  const configured = (process.env.ALLOWED_ORIGIN || '')
+    .split(',')
+    .map((o) => normalizeOrigin(o))
+    .filter(Boolean);
 
-  if (typeof originHeader === 'string' && originHeader.length > 0) {
-    return originHeader.replace(/\/$/, '') === allowed;
-  }
+  const vercelHosts = [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ];
 
-  if (typeof refererHeader === 'string' && refererHeader.length > 0) {
-    try {
-      const refererOrigin = new URL(refererHeader).origin;
-      return refererOrigin === allowed;
-    } catch {
-      return false;
+  for (const host of vercelHosts) {
+    if (!host?.trim()) continue;
+    const origin = hostToOrigin(host);
+    if (!configured.includes(origin)) {
+      configured.push(origin);
     }
   }
 
-  // Sin Origin ni Referer: rechazar (navegadores modernos siempre envían Origin en POST cross/same-site fetch)
-  return false;
+  return configured;
+}
+
+function resolveRequestOrigin(req: VercelRequest): string | null {
+  const originHeader = req.headers.origin;
+  if (typeof originHeader === 'string' && originHeader.length > 0) {
+    return normalizeOrigin(originHeader);
+  }
+
+  const refererHeader = req.headers.referer;
+  if (typeof refererHeader === 'string' && refererHeader.length > 0) {
+    try {
+      return new URL(refererHeader).origin;
+    } catch {
+      return null;
+    }
+  }
+
+  return null;
+}
+
+/** True si Origin/Referer coincide con el Host de la request (mismo sitio). */
+function isSameOriginRequest(req: VercelRequest): boolean {
+  const requestOrigin = resolveRequestOrigin(req);
+  if (!requestOrigin) return false;
+
+  const rawHost = req.headers['x-forwarded-host'] || req.headers.host;
+  if (!rawHost) return false;
+  const host = Array.isArray(rawHost) ? rawHost[0] : rawHost;
+  if (!host) return false;
+
+  return requestOrigin === hostToOrigin(host.split(',')[0] || host);
+}
+
+function isOriginAllowed(req: VercelRequest): boolean {
+  // Mismo host que sirve la página y la API (caso típico en Vercel)
+  if (isSameOriginRequest(req)) {
+    return true;
+  }
+
+  const allowed = getAllowedOrigins();
+  if (allowed.length === 0) {
+    return !isProduction();
+  }
+
+  const requestOrigin = resolveRequestOrigin(req);
+  if (!requestOrigin) {
+    return false;
+  }
+
+  return allowed.includes(requestOrigin);
 }
 
 function checkRateLimit(ip: string): boolean {
@@ -337,15 +395,16 @@ export default async function handler(
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
 
-  const allowedOrigin = process.env.ALLOWED_ORIGIN?.trim();
-  if (allowedOrigin) {
-    res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+  const requestOrigin = resolveRequestOrigin(req);
+  const allowedOrigins = getAllowedOrigins();
+  if (
+    requestOrigin &&
+    (isSameOriginRequest(req) || allowedOrigins.includes(requestOrigin))
+  ) {
+    res.setHeader('Access-Control-Allow-Origin', requestOrigin);
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    res.setHeader(
-      'Access-Control-Allow-Headers',
-      'Content-Type, Accept'
-    );
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
   }
 
   if (req.method === 'OPTIONS') {

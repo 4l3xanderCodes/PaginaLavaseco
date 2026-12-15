@@ -32,8 +32,8 @@ npx vercel dev
 
 Copia `.env.example` y configúralas también en Vercel:
 
-- `ALLOWED_ORIGIN` — dominio del sitio (ej. `https://www.lavasecolavamatic.cl`)
-- `DESTINATION_EMAIL` — `lavasecolavamatic@gmail.com`
+- `ALLOWED_ORIGIN` — dominio(s) del sitio, separados por coma (ej. `https://pagina-lavaseco.vercel.app`). En Vercel también se acepta automáticamente `https://$VERCEL_URL`.
+- `DESTINATION_EMAIL` — correo destino de los mensajes
 - `RESEND_API_KEY` / `RESEND_FROM_EMAIL` — o bien `SMTP_*`
 
 El mapa de Inicio usa **Leaflet + OpenStreetMap** (sin API key).
