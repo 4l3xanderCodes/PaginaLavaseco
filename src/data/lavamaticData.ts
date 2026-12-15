@@ -1,4 +1,4 @@
-export type ViewKey = 'inicio' | 'contactanos';
+export type ViewKey = 'inicio' | 'horarios' | 'contactanos';
 
 export interface ServiceItem {
   id: string;

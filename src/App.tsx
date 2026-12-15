@@ -7,18 +7,22 @@ import { useEffect, useState } from 'react';
 import { ContactanosView } from './components/ContactanosView';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { HorariosView } from './components/HorariosView';
 import { InicioView } from './components/InicioView';
 import { ResilientImage } from './components/ResilientImage';
 import { IMAGES, ViewKey } from './data/lavamaticData';
+
+const TITLES: Record<ViewKey, string> = {
+  inicio: 'Lavaseco Lavamatic — Inicio',
+  horarios: 'Lavaseco Lavamatic — Horarios',
+  contactanos: 'Lavaseco Lavamatic — Contáctanos',
+};
 
 export default function App() {
   const [currentView, setCurrentView] = useState<ViewKey>('inicio');
 
   useEffect(() => {
-    document.title =
-      currentView === 'contactanos'
-        ? 'Lavaseco Lavamatic — Contáctanos'
-        : 'Lavaseco Lavamatic — Inicio';
+    document.title = TITLES[currentView];
   }, [currentView]);
 
   const handleNavigate = (view: ViewKey) => {
@@ -49,7 +53,9 @@ export default function App() {
       <Header currentView={currentView} onNavigate={handleNavigate} />
 
       <main className="min-h-screen pt-20 sm:pt-24 pb-48 md:pb-24">
-        {currentView === 'inicio' ? <InicioView /> : <ContactanosView />}
+        {currentView === 'inicio' && <InicioView />}
+        {currentView === 'horarios' && <HorariosView />}
+        {currentView === 'contactanos' && <ContactanosView />}
       </main>
 
       <Footer />
