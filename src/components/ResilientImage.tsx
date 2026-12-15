@@ -20,6 +20,7 @@ export function ResilientImage({
   ariaHidden = false,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
+  const isExternal = /^https?:\/\//i.test(src);
 
   if (hasError) {
     if (ariaHidden) {
@@ -51,7 +52,10 @@ export function ResilientImage({
     <img
       src={src}
       alt={alt}
-      referrerPolicy="no-referrer"
+      // Solo en externos: evita bloqueos raros de referrer en algunos móviles
+      referrerPolicy={isExternal ? 'no-referrer' : undefined}
+      loading="eager"
+      decoding="async"
       onError={() => setHasError(true)}
       className={className}
     />
