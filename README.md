@@ -1,34 +1,45 @@
-# PaginaLavaseco
+# Lavaseco Lavamatic
 
-Sitio web de contacto para lavasecolavamatic.
+Sitio web de Lavaseco Lavamatic Ltda. (React + TypeScript + Vite) con API serverless de contacto en Vercel.
 
-## API de contacto (`POST /api/contact`)
+## Estructura
 
-Función serverless para Vercel que recibe el formulario de contacto, valida/sanitiza los datos y envía el correo vía **Resend** o **SMTP (Nodemailer)**.
-
-### Archivos
-
-| Archivo | Descripción |
-|---------|-------------|
-| `api/contact.ts` | Endpoint serverless tipado (`@vercel/node`) |
-| `.env.example` | Plantilla de variables de entorno |
-| `examples/submitContact.ts` | Ejemplo de `fetch` desde React + TypeScript |
-
-### Variables de entorno
-
-Copia `.env.example` a `.env.local` (o configúralas en el dashboard de Vercel):
-
-- `ALLOWED_ORIGIN` — dominio `.cl` del frontend
-- `DESTINATION_EMAIL` — correo destino de los mensajes
-- `RESEND_API_KEY` / `RESEND_FROM_EMAIL` — opción Resend
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` — opción SMTP
-
-Si existe `RESEND_API_KEY`, se usa Resend; si no, SMTP.
-
-### Respuestas JSON
-
-```ts
-{ ok: boolean; message: string }
+```text
+├── api/contact.ts              # POST /api/contact (Resend o SMTP)
+├── src/                        # Frontend React
+│   ├── components/
+│   ├── data/
+│   └── lib/submitContact.ts    # Cliente del formulario
+├── index.html
+├── vite.config.ts
+└── .env.example
 ```
 
-Códigos: `200`, `400`, `403`, `405`, `429`, `500`.
+## Desarrollo local
+
+```bash
+npm install
+npm run dev
+```
+
+Para probar el endpoint juntos al front:
+
+```bash
+npx vercel dev
+```
+
+## Variables de entorno
+
+Copia `.env.example` y configúralas también en Vercel:
+
+- `ALLOWED_ORIGIN` — dominio del sitio (ej. `https://www.lavasecolavamatic.cl`)
+- `DESTINATION_EMAIL` — `lavasecolavamatic@gmail.com`
+- `RESEND_API_KEY` / `RESEND_FROM_EMAIL` — o bien `SMTP_*`
+- `VITE_GOOGLE_MAPS_API_KEY` — mapa interactivo en Inicio (si falta, usa fallback con enlace a Google Maps)
+
+## Build
+
+```bash
+npm run build
+npm run typecheck
+```

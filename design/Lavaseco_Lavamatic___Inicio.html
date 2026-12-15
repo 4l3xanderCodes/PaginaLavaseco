@@ -1,0 +1,481 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lavaseco Lavamatic — Inicio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8273571baf2d3019===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0284C7',
+        'on-primary': '#131313',
+        'primary-hover': '#0369A1',
+        'primary-container': '#E7F2FF',
+        'on-primary-container': '#001D31',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-alt': '#F8FAFC',
+        'on-surface-alt': '#1E293B',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <!-- Fondo fijo adaptado al tamaño de la pantalla con transparencia sutil -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden bg-surface" aria-hidden="true">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGQmoj9rBlXwQAeqG6LSi2v4CE05vf_Rc_pQgZHO0ikKma9tuVvdAZTD46aJJ75SrocqNYNZot1ikzS8CvqymzUZ9h4Ys1GQwZDlzHeIQvajBBML4m3mge-RJ3krgo7EbzssOLjaZ1rIMA6d-L3cCecL7sOmgkjduUdstIjC40Bnjxd8rAX2-KHuQFi6empWFTs92hEp0xff9Ll7X_fOy9cZEWSWgi0CYyswKl-62-r3UbxZi-AooW38zw" alt class="w-full h-full object-cover object-center opacity-25" data-stitch-original-src="cef67dbc2e0e641f===../../uploads/laundry-services-san-isidro-1b886b.jpg">
+  </div>
+
+  <!-- Barra superior fija: logo a la izquierda y menú a la derecha -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-surface border-b border-outline-variant shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 sm:h-24 flex items-center justify-between gap-4">
+      <!-- Columna izquierda: logo alineado a la izquierda -->
+      <div class="flex items-center justify-start">
+        <button type="button" data-nav-target="inicio" aria-label="Lavaseco Lavamatic — Ir a Inicio" class="flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCh9VZ0rBArEZ_XkcQR0RJsrY24qsjOT15ERm5y3LVQ8R7M2yW0FyW8VT0mSriLd-MsBO-KPLZyvrSGpXABkPg5QjA3dt4j-f9I5V5YtNeWH8Qf_NX5iUp53gGYU8El82Kkm719eD2Uv7ML8YtzN0JM0BbzCu3hNvAE4o01esIpSoh-zHMDUcInMlX9-p3KBs5Hqvoh70ri18OY-BAALdUquYj2FFJf9b5k37NjM2bm19L6rW61F1tUv48z" alt="Lava Matic — Servicio de Lavandería" class="h-16 sm:h-20 w-44 sm:w-52 rounded-md object-cover object-center shadow-sm" data-stitch-original-src="ef9e466dfad45398===../../uploads/logolavamatic-94278f.webp">
+        </button>
+      </div>
+
+      <!-- Columna derecha: botón de menú desplegable -->
+      <div class="flex justify-end relative">
+        <button id="menu-toggle-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="header-dropdown-menu" class="inline-flex items-center justify-center gap-1.5 rounded border border-outline-variant bg-surface hover:bg-surface-alt text-on-surface font-label text-label-lg px-3 py-2 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">menu</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Menú</span>
+          <span id="menu-chevron" class="material-symbols-outlined text-title-md text-on-surface-variant transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+        </button>
+
+        <!-- Menú desplegable -->
+        <nav id="header-dropdown-menu" aria-label="Navegación principal" hidden class="absolute right-0 top-16 sm:top-20 w-48 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-50">
+          <button type="button" data-nav-target="inicio" class="w-full text-left px-4 py-2.5 flex items-center gap-2.5 bg-primary-container/60 text-on-primary-container hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">home</span>
+            <span data-design-text-token="label-md">Inicio</span>
+          </button>
+          <button type="button" data-nav-target="contactanos" class="w-full text-left px-4 py-2.5 flex items-center gap-2.5 text-on-surface hover:bg-surface-alt font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-md">Contáctanos</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor principal con padding superior e inferior seguro para header y footer fijos -->
+  <main class="min-h-screen pt-20 sm:pt-24 pb-48 md:pb-24">
+    <!-- VISTA 1: INICIO -->
+    <div id="vista-inicio">
+      <!-- Sección Quiénes somos (fondo blanco puro translúcido) -->
+      <section class="bg-surface/75 py-12 sm:py-16 border-b border-outline-variant">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
+          <div class="max-w-3xl mx-auto text-center flex flex-col gap-5">
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Quiénes somos
+            </h1>
+            <div class="flex flex-col gap-4 text-left sm:text-center">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+                En Lavaseco Lavamatic Ltda. nos dedicamos al cuidado integral de tus prendas y textiles del hogar en el corazón de Santiago. Con una sólida trayectoria desde 2000, nos hemos consolidado como una alternativa confiable, cercana y eficiente para quienes buscan resultados impecables en cada entrega.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Combinamos experiencia en el oficio con procesos cuidadosos de lavado, lavaseco, planchado y composturas, tratando cada prenda según las exigencias de su tela y confección. Sabemos lo importante que es tu ropa en el día a día y en ocasiones especiales, por eso trabajamos con dedicación, puntualidad y atención personalizada.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Nuestro compromiso es ofrecer un servicio de calidad que simplifique tu rutina, respaldado por la confianza de nuestros clientes particulares y convenios institucionales.
+              </p>
+            </div>
+
+            <!-- Horario referencial -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 self-center rounded-full bg-primary-container px-5 py-2.5 border border-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">
+                Horario de atención: lunes a viernes de 9:00 a 19:00 hrs y sábados de 10:00 a 14:00 hrs.
+              </span>
+            </div>
+          </div>
+
+          <!-- Fotografía del local debajo de Quiénes somos -->
+          <div class="w-full max-w-2xl mx-auto">
+            <figure class="overflow-hidden rounded-2xl shadow-md border border-outline-variant bg-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDF1OGTjecD8iPvBNqGKW-eHhjukIN4DpjzdA2Efk2RtSIudHnDYn2u2TqNxl63qgWhbmrVXtigOWIbVlqSVURxyitGZIqNN1ixLcuifDScQP6mepzTUxsFV44BqEf_LtVNtlHNtCn8l5l-UFqMp-JQd0NcLOX8hN2uXiApYnrPOd8vnaMGs5rX4jdaC5I9ze3COvQQ7uCBOZCs071zPfFbln6xvKemQ4OJUqRLBn75_aQ9X--Tww2wi0mk" alt="Fachada e interior del local Lavaseco Lavamatic en San Martín 91, Santiago Centro" class="w-full h-auto block" data-stitch-original-src="12539c0448c4895b===../../uploads/lavamatic-ec600c.jpg">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección Nuestros Servicios (fondo gris hielo muy suave) -->
+      <section class="bg-surface-alt/80 py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-10">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+              Nuestros Servicios
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Soluciones especializadas para el cuidado diario y delicado de tu vestuario y hogar.
+            </p>
+          </div>
+
+          <!-- Grilla responsiva: 3 columnas en escritorio, 1 en móvil -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <!-- Servicio 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 rounded-lg bg-surface border border-outline-variant p-6 shadow-sm">
+              <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">dry_cleaning</span>
+              </div>
+              <header>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Lavaseco (limpieza en seco)</h3>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Tratamiento especializado para prendas delicadas, trajes, abrigos y ropa que no se puede lavar con agua.
+                </p>
+              </div>
+            </article>
+
+            <!-- Servicio 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 rounded-lg bg-surface border border-outline-variant p-6 shadow-sm">
+              <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">iron</span>
+              </div>
+              <header>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Lavado y planchado tradicional</h3>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Limpieza y planchado de ropa de uso diario y prendas de vestir en general.
+                </p>
+              </div>
+            </article>
+
+            <!-- Servicio 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 rounded-lg bg-surface border border-outline-variant p-6 shadow-sm">
+              <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">bed</span>
+              </div>
+              <header>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Textiles del hogar</h3>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Lavado de ropa de cama (como cobertores, frazadas y plumones) y cortinajes.
+                </p>
+              </div>
+            </article>
+
+            <!-- Servicio 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 rounded-lg bg-surface border border-outline-variant p-6 shadow-sm">
+              <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">checkroom</span>
+              </div>
+              <header>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Prendas de cuero</h3>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Limpieza y cuidado especial para chaquetas y artículos de cuero.
+                </p>
+              </div>
+            </article>
+
+            <!-- Servicio 5 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 rounded-lg bg-surface border border-outline-variant p-6 shadow-sm">
+              <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">content_cut</span>
+              </div>
+              <header>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Composturas y arreglos de costura</h3>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Ajustes en las prendas, tales como bastas y cambios de cierre.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección Ubicación y Mapa (fondo blanco puro translúcido) -->
+      <section class="bg-surface/75 py-12 sm:py-16 border-t border-outline-variant">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+              Dónde encontrarnos
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Visítanos en el corazón de Santiago Centro, a pasos del Metro Moneda y Los Héroes.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-surface border border-outline-variant shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <!-- Imagen de Maps -->
+            <a href="https://maps.app.goo.gl/Pbk1gHx32xcbuYT49" target="_blank" rel="noopener noreferrer" aria-label="Ver ubicación de Lavaseco Lavamatic en Google Maps" class="lg:col-span-7 block overflow-hidden bg-surface-alt border-b lg:border-b-0 lg:border-r border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrZZ371AQfn-7uqUrx5eG7HE9uotlG_Zn9I8DB66K8_c0Gp5gx-TAaO98f_pMOKd9MLsY6g7Y6G50MOqiecXovLFMR8yW35bIJ5wUqLbRgbzBJy4K68ZVOdLFLciAq0pUDLDt_fYjw-1XfodhUkvEPWAX-Fvc9X0sqPH8DGgIw0mzB6BEE3jEiO8NGdP3icd2Qohf8VSGXvAiCF5rk1Z1_xQ0uqtrR9TvYJp8MS7oLRjCVhsJLE1B5h7d3FrM" alt="Mapa de ubicación de Lavaseco Lavamatic en San Martín 91, Santiago Centro" class="w-full h-72 sm:h-80 lg:h-full object-cover object-center" data-stitch-original-src="5e0a4cb769b3077d===../../images/mapa_san_martin_91.jpg">
+            </a>
+
+            <!-- Leyenda: Nombre, horario y ubicación -->
+            <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div class="flex flex-col gap-5">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-hover uppercase tracking-wider">Sucursal Santiago Centro</span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                    Lavaseco Lavamatic
+                  </h3>
+                </div>
+
+                <div class="flex flex-col gap-4">
+                  <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-md bg-primary-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">location_on</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Ubicación</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">San Martín 91, Santiago Centro, Chile</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-md bg-primary-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">schedule</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Horario de atención</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Lunes a viernes: 9:00 a 19:00 hrs</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sábados: 10:00 a 14:00 hrs</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://maps.app.goo.gl/Pbk1gHx32xcbuYT49" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 rounded bg-primary hover:bg-primary-hover text-on-primary hover:text-surface font-label text-label-lg px-5 py-3 shadow-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+                <span data-design-text-token="label-lg">Abrir en Google Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VISTA 2: CONTÁCTANOS (oculta por defecto en Inicio, accesible desde Menú) -->
+    <div id="vista-contactanos" hidden>
+      <section class="py-12 sm:py-16">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
+          <div class="text-center flex flex-col gap-2">
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Contáctanos
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-xl mx-auto text-pretty">
+              ¿Tienes dudas sobre el cuidado de una prenda o necesitas una cotización? Escríbenos y te responderemos a la brevedad.
+            </p>
+          </div>
+
+          <div class="w-full max-w-lg mx-auto">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface border border-outline-variant p-6 sm:p-8 shadow-md">
+              <form id="contact-form" class="flex flex-col gap-5" novalidate>
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Nombre y apellido</span>
+                  <input type="text" name="nombre" required placeholder="Ej. Juan Pérez" class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Número de teléfono</span>
+                  <input type="tel" name="telefono" inputmode="tel" required placeholder="Ej. +56 9 1234 5678" class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Correo de contacto</span>
+                  <input type="email" name="correo" inputmode="email" required placeholder="correo@ejemplo.com" class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Comentarios o mensaje</span>
+                  <textarea name="mensaje" rows="5" required placeholder="Escribe aquí tu consulta o detalle de prendas..." class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change ease-state-change resize-y"></textarea>
+                </label>
+
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded bg-primary hover:bg-primary-hover text-on-primary hover:text-surface font-label text-label-lg px-6 py-3 shadow-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-lg">Enviar</span>
+                </button>
+
+                <div id="contact-confirmation" role="status" aria-live="polite" class="min-h-6 text-center"></div>
+              </form>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Barra inferior fija: compacta y legible -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-outline-variant shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-4">
+      <!-- Alineado a la izquierda: Tres datos de contacto con iconos sutiles -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+        <a href="https://maps.app.goo.gl/Pbk1gHx32xcbuYT49" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-on-surface hover:text-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-md">San Martín 91, Santiago</span>
+        </a>
+
+        <a href="mailto:lavasecolavamatic@gmail.com" class="inline-flex items-center gap-1.5 text-on-surface hover:text-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">mail</span>
+          <span data-design-text-token="label-md">lavasecolavamatic@gmail.com</span>
+        </a>
+
+        <a href="tel:+56226969284" class="inline-flex items-center gap-1.5 text-on-surface hover:text-primary font-label text-label-md tabular-nums transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">call</span>
+          <span data-design-text-token="label-md">+56 2 2696 9284</span>
+        </a>
+      </div>
+
+      <!-- Alineado a la derecha: Ícono oficial de Facebook + Lavaseco Lavamatic -->
+      <div class="flex items-center md:justify-end">
+        <a href="https://www.facebook.com/LavasecolavaMatic/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-on-surface hover:text-primary font-label text-label-md transition-colors duration-state-change">
+          <svg class="w-5 h-5 text-primary shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path>
+          </svg>
+          <span data-design-text-token="label-md">Lavaseco Lavamatic</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('menu-toggle-btn');
+      const dropdown = document.getElementById('header-dropdown-menu');
+      const chevron = document.getElementById('menu-chevron');
+      const vistaInicio = document.getElementById('vista-inicio');
+      const vistaContactanos = document.getElementById('vista-contactanos');
+      const navButtons = document.querySelectorAll('[data-nav-target]');
+      const contactForm = document.getElementById('contact-form');
+      const confirmation = document.getElementById('contact-confirmation');
+
+      function closeMenu() {
+        dropdown.hidden = true;
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        chevron.style.transform = 'rotate(0deg)';
+      }
+
+      toggleBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !dropdown.hidden;
+        dropdown.hidden = isOpen;
+        toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+        chevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!dropdown.hidden && !dropdown.contains(e.target) && !toggleBtn.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-nav-target');
+          if (target === 'contactanos') {
+            vistaInicio.hidden = true;
+            vistaContactanos.hidden = false;
+          } else {
+            vistaInicio.hidden = false;
+            vistaContactanos.hidden = true;
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          closeMenu();
+        });
+      });
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!contactForm.checkValidity()) {
+            confirmation.innerHTML = '<span class="font-label text-label-md text-error">Por favor completa todos los campos requeridos.</span>';
+            return;
+          }
+          confirmation.innerHTML = '<div class="rounded bg-success-container text-on-success-container px-4 py-2.5 font-label text-label-md">¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.</div>';
+          contactForm.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
