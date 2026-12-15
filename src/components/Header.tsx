@@ -15,7 +15,7 @@ const NAV_ITEMS: { view: ViewKey; label: string; icon: string }[] = [
 export function Header({ currentView, onNavigate }: HeaderProps) {
   return (
     <header className="fixed top-0 inset-x-0 z-40 bg-surface border-b border-outline-variant shadow-sm">
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 h-20 sm:h-24 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 h-20 sm:h-24 flex items-center justify-between gap-2 sm:gap-6">
         <div className="flex items-center justify-start shrink-0">
           <button
             type="button"
@@ -28,31 +28,31 @@ export function Header({ currentView, onNavigate }: HeaderProps) {
               alt="Lava Matic — Servicio de Lavandería"
               fallbackIcon="local_laundry_service"
               fallbackLabel="Lava Matic"
-              className="h-10 sm:h-14 w-auto max-w-[8.5rem] sm:max-w-[15rem] rounded-md object-contain object-left shadow-sm"
+              className="h-12 sm:h-20 w-auto max-w-[9rem] sm:max-w-[13rem] rounded-md object-contain object-left shadow-sm"
             />
           </button>
         </div>
 
         <nav
           aria-label="Navegación principal"
-          className="flex items-center justify-end gap-0.5 sm:gap-1 overflow-x-auto"
+          className="flex items-center justify-end gap-1 sm:gap-2 shrink-0"
         >
           {NAV_ITEMS.map((item) => {
-            const active = currentView === item.view;
+            const isActive = currentView === item.view;
             return (
               <button
                 key={item.view}
                 type="button"
                 onClick={() => onNavigate(item.view)}
-                aria-current={active ? 'page' : undefined}
-                className={`inline-flex items-center gap-1 sm:gap-1.5 rounded px-2 sm:px-3 py-2 font-label text-label-sm sm:text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
-                  active
-                    ? 'bg-primary-container text-on-primary-container'
-                    : 'text-on-surface hover:bg-surface-alt'
+                aria-current={isActive ? 'page' : undefined}
+                className={`inline-flex items-center justify-center gap-1.5 rounded px-2.5 sm:px-4 py-2 font-label text-label-md sm:text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary whitespace-nowrap shrink-0 cursor-pointer ${
+                  isActive
+                    ? 'bg-primary-container text-on-primary-container border border-primary/25 font-semibold shadow-sm'
+                    : 'bg-surface text-on-surface border border-outline-variant hover:bg-surface-alt hover:text-primary-hover'
                 }`}
               >
                 <span
-                  className="material-symbols-outlined text-title-md text-primary hidden sm:inline"
+                  className="material-symbols-outlined text-title-md text-primary hidden md:inline-block"
                   aria-hidden="true"
                 >
                   {item.icon}

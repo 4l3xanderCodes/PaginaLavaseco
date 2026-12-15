@@ -2,23 +2,64 @@ import { CONTACT_INFO } from '../data/lavamaticData';
 
 const WEEKLY_HOURS = [
   {
+    id: 'weekdays',
     label: 'Lunes a Viernes',
     value: '09:00 a 19:00 hrs',
     closed: false,
   },
   {
+    id: 'saturday',
     label: 'Sábado',
     value: '10:00 a 14:00 hrs',
     closed: false,
   },
   {
+    id: 'sunday',
     label: 'Domingo y Festivos',
     value: 'Cerrado',
     closed: true,
   },
 ] as const;
 
+function getSantiagoBranchStatus(): { isOpen: boolean; label: string } {
+  try {
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Santiago',
+      weekday: 'short',
+      hour: 'numeric',
+      minute: 'numeric',
+      hour12: false,
+    });
+    const parts = formatter.formatToParts(new Date());
+    const weekday = parts.find((p) => p.type === 'weekday')?.value ?? '';
+    const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '0');
+    const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
+    const totalMinutes = hour * 60 + minute;
+
+    const isWeekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekday);
+    const isSaturday = weekday === 'Sat';
+
+    if (isWeekday && totalMinutes >= 9 * 60 && totalMinutes < 19 * 60) {
+      return { isOpen: true, label: 'Abierto ahora · Cierra a las 19:00 hrs' };
+    }
+    if (isSaturday && totalMinutes >= 10 * 60 && totalMinutes < 14 * 60) {
+      return { isOpen: true, label: 'Abierto ahora · Cierra a las 14:00 hrs' };
+    }
+    if (isWeekday && totalMinutes < 9 * 60) {
+      return { isOpen: false, label: 'Cerrado ahora · Abre hoy a las 09:00 hrs' };
+    }
+    if (isSaturday && totalMinutes < 10 * 60) {
+      return { isOpen: false, label: 'Cerrado ahora · Abre hoy a las 10:00 hrs' };
+    }
+    return { isOpen: false, label: 'Cerrado ahora · Próxima apertura lunes 09:00 hrs' };
+  } catch {
+    return { isOpen: false, label: 'Horario habitual de sucursal' };
+  }
+}
+
 export function HorariosView() {
+  const status = getSantiagoBranchStatus();
+
   return (
     <div id="vista-horarios">
       <section className="bg-surface/75 py-12 sm:py-16">
@@ -29,7 +70,7 @@ export function HorariosView() {
             </h1>
             <p className="font-body text-body-md text-on-surface max-w-xl mx-auto text-pretty">
               Planifica la entrega o retiro de tus prendas en nuestra sucursal de{' '}
-              {CONTACT_INFO.addressShort} Centro.
+              {CONTACT_INFO.addressFull}.
             </p>
           </div>
 
@@ -54,15 +95,27 @@ export function HorariosView() {
                     </span>
                   </div>
                 </div>
-                <span className="inline-flex items-center rounded-full bg-primary-container text-on-primary-container font-label text-label-sm px-3 py-1">
+                <span className="inline-flex items-center rounded-full bg-primary-container text-on-primary-container font-label text-label-sm px-3 py-1 font-semibold">
                   San Martín 91
                 </span>
+              </div>
+
+              <div
+                role="status"
+                aria-live="polite"
+                className={`rounded-lg border px-4 py-3 font-label text-label-md ${
+                  status.isOpen
+                    ? 'bg-success-container border-success/20 text-on-success-container'
+                    : 'bg-surface-alt border-outline-variant text-on-surface-variant'
+                }`}
+              >
+                {status.label}
               </div>
 
               <div className="flex flex-col divide-y divide-outline-variant">
                 {WEEKLY_HOURS.map((row) => (
                   <div
-                    key={row.label}
+                    key={row.id}
                     className="py-3.5 flex items-center justify-between gap-4"
                   >
                     <span
