@@ -62,7 +62,42 @@ function isProduction(): boolean {
   return process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production';
 }
 
+/** Error seguro para mostrar en el formulario, también en producción. */
+class ContactDeliveryError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'ContactDeliveryError';
+  }
+}
+
+function cleanEnv(value: string | undefined): string {
+  return (value ?? '').trim().replace(/^['"]+|['"]+$/g, '');
+}
+
+function resendFailureMessage(raw: string): string {
+  const message = raw.toLowerCase();
+  const allowedInbox = raw.match(/\(([^)\s]+@[^)\s]+)\)/)?.[1];
+
+  if (
+    message.includes('only send testing emails') ||
+    message.includes('verify a domain')
+  ) {
+    return allowedInbox
+      ? `Resend todavía no tiene un dominio verificado, así que solo entrega correos a ${allowedInbox}. En Vercel, DESTINATION_EMAIL debe ser ese correo y RESEND_FROM_EMAIL debe usar onboarding@resend.dev. El intento usa la API key, pero Resend no lo guarda en el historial de envíos.`
+      : 'Resend rechazó el envío: verifica el dominio del remitente o envía solo al correo de la cuenta Resend.';
+  }
+
+  if (message.includes('domain is not verified') || message.includes('not verified')) {
+    return 'El remitente configurado en RESEND_FROM_EMAIL no está verificado en Resend. Usa onboarding@resend.dev o verifica el dominio en resend.com/domains.';
+  }
+
+  return 'No se pudo enviar el mensaje. Intente más tarde.';
+}
+
 function publicErrorMessage(fallback: string, err: unknown): string {
+  if (err instanceof ContactDeliveryError) {
+    return err.message;
+  }
   if (isProduction()) {
     return fallback;
   }
@@ -308,17 +343,15 @@ function buildEmailContent(data: ValidatedContact): { subject: string; text: str
   return { subject, text, html };
 }
 
-async function sendWithResend(
+const RESEND_TEST_FROM = 'Lavanderia Lavamatic <onboarding@resend.dev>';
+
+async function deliverWithResend(
+  apiKey: string,
+  from: string,
   destination: string,
   replyTo: string,
   content: { subject: string; text: string; html: string }
-): Promise<void> {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    throw new Error('RESEND_API_KEY no configurada');
-  }
-
-  const from = process.env.RESEND_FROM_EMAIL || 'Lavandería <onboarding@resend.dev>';
+): Promise<string | null> {
   const resend = new Resend(apiKey);
   const result = await resend.emails.send({
     from,
@@ -329,8 +362,48 @@ async function sendWithResend(
     html: content.html,
   });
 
-  if (result.error) {
-    throw new Error(result.error.message || 'Error al enviar con Resend');
+  if (!result.error) {
+    return null;
+  }
+  return result.error.message || 'Error al enviar con Resend';
+}
+
+async function sendWithResend(
+  destination: string,
+  replyTo: string,
+  content: { subject: string; text: string; html: string }
+): Promise<void> {
+  const apiKey = cleanEnv(process.env.RESEND_API_KEY);
+  if (!apiKey) {
+    throw new ContactDeliveryError('RESEND_API_KEY no configurada.');
+  }
+
+  const configuredFrom = cleanEnv(process.env.RESEND_FROM_EMAIL) || RESEND_TEST_FROM;
+  let failure = await deliverWithResend(
+    apiKey,
+    configuredFrom,
+    destination,
+    replyTo,
+    content
+  );
+
+  const unverifiedFrom =
+    failure !== null &&
+    failure.toLowerCase().includes('not verified') &&
+    !configuredFrom.includes('onboarding@resend.dev');
+
+  if (unverifiedFrom) {
+    failure = await deliverWithResend(
+      apiKey,
+      RESEND_TEST_FROM,
+      destination,
+      replyTo,
+      content
+    );
+  }
+
+  if (failure) {
+    throw new ContactDeliveryError(resendFailureMessage(failure));
   }
 }
 
@@ -368,9 +441,9 @@ async function sendWithSmtp(
 }
 
 async function sendContactEmail(data: ValidatedContact): Promise<void> {
-  const destination = process.env.DESTINATION_EMAIL?.trim();
+  const destination = cleanEnv(process.env.DESTINATION_EMAIL);
   if (!destination) {
-    throw new Error('DESTINATION_EMAIL no configurada');
+    throw new ContactDeliveryError('DESTINATION_EMAIL no configurada.');
   }
 
   const content = buildEmailContent(data);
