@@ -1,4 +1,5 @@
 import { CONTACT_INFO } from '../data/lavamaticData';
+import { getSantiagoBranchStatus } from '../lib/branchStatus';
 
 const WEEKLY_HOURS = [
   {
@@ -20,42 +21,6 @@ const WEEKLY_HOURS = [
     closed: true,
   },
 ] as const;
-
-function getSantiagoBranchStatus(): { isOpen: boolean; label: string } {
-  try {
-    const formatter = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Santiago',
-      weekday: 'short',
-      hour: 'numeric',
-      minute: 'numeric',
-      hour12: false,
-    });
-    const parts = formatter.formatToParts(new Date());
-    const weekday = parts.find((p) => p.type === 'weekday')?.value ?? '';
-    const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '0');
-    const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
-    const totalMinutes = hour * 60 + minute;
-
-    const isWeekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekday);
-    const isSaturday = weekday === 'Sat';
-
-    if (isWeekday && totalMinutes >= 9 * 60 && totalMinutes < 19 * 60) {
-      return { isOpen: true, label: 'Abierto ahora · Cierra a las 19:00 hrs' };
-    }
-    if (isSaturday && totalMinutes >= 10 * 60 && totalMinutes < 14 * 60) {
-      return { isOpen: true, label: 'Abierto ahora · Cierra a las 14:00 hrs' };
-    }
-    if (isWeekday && totalMinutes < 9 * 60) {
-      return { isOpen: false, label: 'Cerrado ahora · Abre hoy a las 09:00 hrs' };
-    }
-    if (isSaturday && totalMinutes < 10 * 60) {
-      return { isOpen: false, label: 'Cerrado ahora · Abre hoy a las 10:00 hrs' };
-    }
-    return { isOpen: false, label: 'Cerrado ahora · Próxima apertura lunes 09:00 hrs' };
-  } catch {
-    return { isOpen: false, label: 'Horario habitual de sucursal' };
-  }
-}
 
 export function HorariosView() {
   const status = getSantiagoBranchStatus();
