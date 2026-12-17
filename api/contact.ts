@@ -229,14 +229,15 @@ function validatePayload(body: unknown):
   }
 
   const nombre = trimString(raw.nombre);
-  const telefono = trimString(raw.telefono);
+  const telefonoRaw = trimString(raw.telefono);
+  const telefono = telefonoRaw ?? '';
   const correo = trimString(raw.correo);
   const mensaje = trimString(raw.mensaje);
 
-  if (!nombre || !telefono || !correo || !mensaje) {
+  if (!nombre || !correo || !mensaje) {
     return {
       ok: false,
-      message: 'Los campos nombre, teléfono, correo y mensaje son obligatorios.',
+      message: 'Los campos nombre, correo y mensaje son obligatorios.',
     };
   }
 
@@ -257,10 +258,10 @@ function validatePayload(body: unknown):
     return { ok: false, message: 'El formato del correo electrónico no es válido.' };
   }
 
-  if (!CHILE_PHONE_REGEX.test(telefono)) {
+  if (telefono && !CHILE_PHONE_REGEX.test(telefono)) {
     return {
       ok: false,
-      message: 'El teléfono debe tener formato chileno válido (ej. +56 9 1234 5678).',
+      message: 'El teléfono debe tener formato chileno válido (ej. +56 9 1234 5678) o quedar vacío.',
     };
   }
 
@@ -278,6 +279,9 @@ function buildEmailContent(data: ValidatedContact): { subject: string; text: str
   const mensaje = escapeHtml(data.mensaje).replace(/\r\n|\r|\n/g, '<br />');
 
   const telHref = data.telefono.replace(/[^\d+]/g, '');
+  const telefonoHtml = data.telefono
+    ? `<a href="tel:${escapeHtml(telHref)}">${telefono}</a>`
+    : 'No indicado';
 
   const subject = `Nuevo contacto web — ${data.nombre.slice(0, 60)}`;
 
@@ -285,7 +289,7 @@ function buildEmailContent(data: ValidatedContact): { subject: string; text: str
     'Nuevo mensaje desde el formulario de contacto',
     '',
     `Nombre: ${data.nombre}`,
-    `Teléfono: ${data.telefono}`,
+    `Teléfono: ${data.telefono || 'No indicado'}`,
     `Correo: ${data.correo}`,
     '',
     'Comentarios:',
@@ -298,7 +302,7 @@ function buildEmailContent(data: ValidatedContact): { subject: string; text: str
 <body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #111;">
   <h1 style="font-size: 1.25rem;">Nuevo mensaje desde el formulario de contacto</h1>
   <p><strong>Nombre:</strong> ${nombre}</p>
-  <p><strong>Teléfono:</strong> <a href="tel:${escapeHtml(telHref)}">${telefono}</a></p>
+  <p><strong>Teléfono:</strong> ${telefonoHtml}</p>
   <p><strong>Correo:</strong> <a href="mailto:${correo}">${correo}</a></p>
   <p><strong>Comentarios:</strong></p>
   <p>${mensaje}</p>
