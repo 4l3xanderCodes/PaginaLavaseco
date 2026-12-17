@@ -37,10 +37,10 @@ export function ContactanosView() {
     const correo = values.correo.trim();
     const mensaje = values.mensaje.trim();
 
-    if (!nombre || !telefono || !correo || !mensaje) {
+    if (!nombre || !correo || !mensaje) {
       setStatus({
         type: 'error',
-        message: 'Por favor completa todos los campos requeridos.',
+        message: 'Por favor completa nombre, correo y mensaje.',
       });
       return;
     }
@@ -53,13 +53,15 @@ export function ContactanosView() {
       return;
     }
 
-    const phoneDigits = telefono.replace(/\D/g, '');
-    if (phoneDigits.length < 7) {
-      setStatus({
-        type: 'error',
-        message: 'Por favor ingresa un número de teléfono válido.',
-      });
-      return;
+    if (telefono) {
+      const phoneDigits = telefono.replace(/\D/g, '');
+      if (phoneDigits.length < 7) {
+        setStatus({
+          type: 'error',
+          message: 'Por favor ingresa un número de teléfono válido o déjalo vacío.',
+        });
+        return;
+      }
     }
 
     if (!EMAIL_PATTERN.test(correo)) {
@@ -147,13 +149,12 @@ export function ContactanosView() {
 
                 <label className="flex flex-col gap-1.5 w-full">
                   <span className="font-label text-label-md text-on-surface">
-                    Número de teléfono
+                    Número de teléfono <span className="text-on-surface-variant">(opcional)</span>
                   </span>
                   <input
                     type="tel"
                     name="telefono"
                     inputMode="tel"
-                    required
                     maxLength={20}
                     value={values.telefono}
                     onChange={(e) => handleChange('telefono', e.target.value)}
